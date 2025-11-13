@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Zahratul Fatimah 💙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    img { max-width: 100%; height: auto; }
+
+    section {
+      scroll-margin-top: 100px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeZoom {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-fadeZoom { animation: fadeZoom 1.2s ease-out forwards; }
+
+    .butterfly-bg {
+      background-image: url('https://png.pngtree.com/png-clipart/20210314/original/pngtree-blue-butterfly-png-image_6107983.png');
+      background-repeat: repeat;
+      background-size: 80px;
+      opacity: 0.1;
+    }
+
+    #contact { padding-bottom: 140px; }
+
+    .org-btn {
+      background-color: #3b82f6;
+      color: white;
+      padding: 6px 12px;
+      margin: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .org-btn:hover { background-color: #2563eb; }
+
+    .org-img-container { position: relative; }
+    .org-img { width: 100%; height: auto; border-radius: 0.5rem; transition: opacity 0.5s; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: #3b82f6;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+    }
+    .timeline-item.left { left: 0; text-align: right; }
+    .timeline-item.right { left: 50%; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #3b82f6;
+      border-radius: 50%;
+      top: 20px;
+      z-index: 10;
+    }
+    .timeline-item.left::before { right: -10px; }
+    .timeline-item.right::before { left: -10px; }
+    .timeline-item div {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .timeline-item div:hover {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 40px 16px; }
+      .timeline::after { left: 8px; }
+      .timeline-item { width: 100%; padding-left: 30px; text-align: left !important; }
+      .timeline-item.right { left: 0; }
+      .timeline-item.left::before, .timeline-item.right::before { left: 0; }
+      h1 { font-size: 2rem !important; }
+      h2 { font-size: 1.5rem !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-blue-50 text-blue-900">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 py-4 text-blue-900 font-semibold shadow-md bg-blue-100 bg-opacity-80 backdrop-blur-sm fixed w-full z-50">
+    <div class="text-xl font-bold">Zahratul Fatimah</div>
+    <button id="menu-btn" class="block md:hidden text-3xl focus:outline-none">☰</button>
+    <div id="menu" class="hidden md:flex md:space-x-6 flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-blue-100 md:bg-transparent text-center md:text-left space-y-4 md:space-y-0 py-4 md:py-0">
+      <a href="#home" class="hover:text-blue-700 transition">Home</a>
+      <a href="#about" class="hover:text-blue-700 transition">About Me</a>
+      <a href="#organisasi" class="hover:text-blue-700 transition">Organisasi</a>
+      <a href="#hobi" class="hover:text-blue-700 transition">Hobi</a>
+      <a href="#cerita" class="hover:text-blue-700 transition">Cerita</a>
+      <a href="#contact" class="hover:text-blue-700 transition">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="bg-gradient-to-b from-blue-100 to-blue-200 fade-section">
+    <img src="images/home.jpg" alt="Foto Zahratul" class="w-48 h-48 md:w-80 md:h-80 object-cover rounded-full shadow-2xl mb-6 animate-fadeZoom">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+      Hi, I’m <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-400 to-pink-400">Zahratul Fatimah</span>
+    </h1>
+    <p class="text-lg md:text-xl mb-8 px-4">Selamat datang di ruang kecil penuh cerita dan semangat 💙✨</p>
+    <a href="#about" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow-md hover:bg-blue-700 transition transform hover:scale-105">Lihat Tentangku</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-blue-50 fade-section">
+    <img src="images/about.jpg" alt="Foto About" class="w-64 h-64 rounded-2xl shadow-lg object-cover animate-fadeZoom mb-6">
+    <h2 class="text-3xl font-bold mb-4 text-blue-700">Tentang Aku</h2>
+    <p class="max-w-2xl text-lg leading-relaxed px-4">
+      Hai, aku <b>Zahratul Fatimah</b>!<br>
+      NPM: <b>A1F025043</b><br>
+      Mahasiswi <b>Pendidikan Kimia</b>, Fakultas Keguruan dan Ilmu Pendidikan, <b>Universitas Bengkulu</b> 💙<br>
+      Aku percaya bahwa setiap langkah kecil membawa kita ke arah mimpi besar.
+    </p>
+  </section>
+
+  <!-- ORGANISASI -->
+  <section id="organisasi" class="relative bg-blue-100 fade-section">
+    <div class="absolute inset-0 butterfly-bg"></div>
+    <div class="relative z-10 px-4">
+      <h2 class="text-3xl font-bold mb-8 text-blue-700">🏫 Pengalaman Organisasi</h2>
+      <div class="max-w-3xl mx-auto bg-white bg-opacity-80 p-6 rounded-2xl shadow-md">
+        <h3 class="text-2xl font-semibold text-blue-700 mb-4">Sekretaris di Pasusbra</h3>
+        <div class="org-img-container mb-4">
+          <img id="org1-img" class="org-img" src="images/pasusbra1.jpg" alt="Pasusbra">
+        </div>
+        <div class="flex justify-center mb-4">
+          <button class="org-btn" onclick="prevImg(1)">Prev</button>
+          <button class="org-btn" onclick="nextImg(1)">Next</button>
+        </div>
+        <div class="flex justify-center gap-2 flex-wrap mt-2">
+          <img class="w-16 h-16 object-cover rounded cursor-pointer border-2 border-blue-300 hover:border-blue-600" src="images/pasusbra1.jpg" onclick="orgIndex[1]=0; showImg(1)">
+          <img class="w-16 h-16 object-cover rounded cursor-pointer border-2 border-blue-300 hover:border-blue-600" src="images/pasusbra2.jpg" onclick="orgIndex[1]=1; showImg(1)">
+          <img class="w-16 h-16 object-cover rounded cursor-pointer border-2 border-blue-300 hover:border-blue-600" src="images/pasusbra3.jpg" onclick="orgIndex[1]=2; showImg(1)">
+          <img class="w-16 h-16 object-cover rounded cursor-pointer border-2 border-blue-300 hover:border-blue-600" src="images/pasusbra4.jpg" onclick="orgIndex[1]=3; showImg(1)">
+          <img class="w-16 h-16 object-cover rounded cursor-pointer border-2 border-blue-300 hover:border-blue-600" src="images/pasusbra5.jpg" onclick="orgIndex[1]=4; showImg(1)">
+        </div>
+        <p class="text-base leading-relaxed mt-4">
+          Aku pernah menjadi sekretaris di Pasusbra (Pasukan Pengibar Bendera). Dari pengalaman ini aku belajar tanggung jawab, disiplin, dan kepemimpinan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBI -->
+  <section id="hobi" class="bg-blue-50 fade-section">
+    <h2 class="text-3xl font-bold mb-8 text-blue-700">🌼 Hobiku</h2>
+    <p class="max-w-2xl mx-auto text-lg mb-12 px-4">
+      Aku memiliki dua hobi utama: <b>membaca</b> dan <b>memasak</b>.  
+      Dua hal sederhana yang membuat hari-hariku lebih berwarna 💙
+    </p>
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+      <div class="bg-blue-100 hover:bg-blue-200 p-8 rounded-2xl shadow-md transition transform hover:-translate-y-2 hover:shadow-xl">
+        <div class="text-5xl mb-4">📚</div>
+        <h3 class="text-2xl font-semibold mb-2 text-blue-700">Membaca</h3>
+        <p class="text-base leading-relaxed">
+          Aku suka membaca buku-buku inspiratif dan novel ringan.  
+          Dari setiap halaman, aku belajar cara berpikir, berimajinasi, dan memahami dunia ✨
+        </p>
+      </div>
+      <div class="bg-blue-100 hover:bg-blue-200 p-8 rounded-2xl shadow-md transition transform hover:-translate-y-2 hover:shadow-xl">
+        <div class="text-5xl mb-4">🍳</div>
+        <h3 class="text-2xl font-semibold mb-2 text-blue-700">Memasak</h3>
+        <p class="text-base leading-relaxed">
+          Memasak bagiku adalah seni dan ekspresi diri.  
+          Aku senang mencoba resep baru dan menciptakan rasa yang bisa membuat orang lain tersenyum 💫
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERITA -->
+  <section id="cerita" class="bg-blue-100 fade-section px-4">
+    <h2 class="text-3xl font-bold mb-8 text-blue-700">📖 Cerita Singkatku</h2>
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md text-left text-blue-900 leading-relaxed text-lg">
+    <p>
+      Selama berbulan-bulan saya belajar keras demi satu tujuan: <b>lulus di Universitas Andalas</b>, kampus impian sejak SMA. 
+      Di formulir pendaftaran, saya menaruh dua pilihan, namun cukup satu yang saya sebutkan yaitu <b>Jurusan Teknik</b>. 
+      Sedangkan pilihan ketiga, hanya saya isi untuk formalitas yaitu <b>Universitas Bengkulu, jurusan Pendidikan</b>.
+    </p>
+    <p class="mt-4">
+      Hari pengumuman SNBT tiba. Saya duduk di depan layar handphone, jari-jari cukup gemetar saat menekan tombol “Lihat Hasil Seleksi”. 
+      Namun saat hasilnya muncul, saya cukup terkejut.
+    </p>
+    <p class="mt-4 font-semibold text-blue-700 text-center text-xl">
+      “Selamat! Anda diterima di Universitas Bengkulu – Program Studi Pendidikan Kimia”
+    </p>
+    <p class="mt-4">
+      Beberapa detik saya terdiam. Rasanya campur aduk antara senang karena lulus, dan kecewa karena bukan di tempat yang diimpikan. 
+      Saya menatap layar lama, lalu perlahan tersenyum pahit, namun berusaha untuk menerima <b>takdir yang ada</b>.
+    </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-section" style="background: linear-gradient(to right, #dbeafe, #e0f2fe); color: #1e3a8a;">
+    <h2 style="font-size: 2rem; font-weight: bold; margin-bottom: 20px;">Contact Me</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 40px;">Kamu bisa terhubung denganku lewat media sosial di bawah ini 💙</p>
+
+    <div style="display: flex; justify-content: center; gap: 60px; font-size: 2.5rem;">
+      <a href="http://instagram.com/zhraftmh_20/" target="_blank" title="Instagram" style="text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="#ec4899">
+          <path d="M7.75 2h8.5C19.55 2 22 4.45 22 7.75v8.5C22 19.55 19.55 22 16.25 22h-8.5C4.45 22 2 19.55 2 16.25v-8.5C2 4.45 4.45 2 7.75 2Zm0 2C5.68 4 4 5.68 4 7.75v8.5C4 18.32 5.68 20 7.75 20h8.5C18.32 20 20 18.32 20 16.25v-8.5C20 5.68 18.32 4 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm4.75-.25a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/+6282111843449" target="_blank" title="WhatsApp" style="text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="#22c55e">
+          <path d="M12 2a9.93 9.93 0 0 0-8.5 15.08L2 22l4.92-1.47A9.94 9.94 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.13l-.29-.18-2.91.87.88-2.84-.19-.29A8 8 0 1 1 12 20Zm4.62-5.6c-.25-.12-1.47-.72-1.7-.8s-.4-.12-.57.12-.65.8-.8 1-.3.17-.55.05a6.59 6.59 0 0 1-1.94-1.2 7.17 7.17 0 0 1-1.33-1.66c-.14-.25 0-.38.1-.5s.25-.29.37-.45a1.66 1.66 0 0 0 .25-.42.45.45 0 0 0 0-.42c-.06-.12-.57-1.37-.78-1.87s-.42-.43-.57-.44H8.1a.79.79 0 0 0-.57.27 2.42 2.42 0 0 0-.75 1.79 4.17 4.17 0 0 0 .87 2.19A9.59 9.59 0 0 0 12 16.18a9.77 9.77 0 0 0 2.37.3 3.36 3.36 0 0 0 2.06-.68 2.69 2.69 0 0 0 .88-1.88c.06-.12 0-.19-.1-.23Z"/>
+        </svg>
+      </a>
+    </div>
+    <p style="margin-top: 60px; font-size: 0.9rem; color: #1e40af;">© 2025 Zahratul Fatimah | All rights reserved.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-200 text-blue-900 py-6 text-center text-sm">
+    © 2025 Zahratul Fatimah | Dibuat dengan 💙
+  </footer>
+
+  <script>
+    // Fade animation saat scroll
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    });
+    sections.forEach(section => observer.observe(section));
+
+    // Menu hamburger
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    // Carousel
+    const orgImages = {
+      1: ["images/pasusbra1.jpg","images/pasusbra2.jpg","images/pasusbra3.jpg","images/pasusbra4.jpg","images/pasusbra5.jpg"]
+    };
+    const orgIndex = { 1: 0 };
+    function showImg(org) {
+      const imgEl = document.getElementById(`org${org}-img`);
+      imgEl.style.opacity = 0;
+      setTimeout(() => {
+        imgEl.src = orgImages[org][orgIndex[org]];
+        imgEl.style.opacity = 1;
+      }, 200);
+    }
+    function nextImg(org) {
+      orgIndex[org] = (orgIndex[org] + 1) % orgImages[org].length;
+      showImg(org);
+    }
+    function prevImg(org) {
+      orgIndex[org] = (orgIndex[org] - 1 + orgImages[org].length) % orgImages[org].length;
+      showImg(org);
+    }
+  </script>
+</body>
+</html>
